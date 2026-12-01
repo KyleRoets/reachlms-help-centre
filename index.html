@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReachLMS Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, practical help centre in the same voice as reachlms.com: plain words, short steps.
+IDEA: the ReachLMS website carried into a handbook: pick your role, pick a task, follow steps beside real screens.
+PICTURE: crisp, annotated ReachLMS screenshots; green outlines and numbers match the key under each image.
+COLOUR and TYPE: navy #193B82 headings, ink #040E26, gold #86651A eyebrows, cream #F9F3E3 bands; Alegreya Sans and Poppins.
+LAYOUT: white header with the ReachLMS logo, role links and search; guides use a side index, reading column and page index.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1224);--panel:light-dark(#f6f7fb,#111a31);--cream:light-dark(#F9F3E3,#1a1a12);--line:light-dark(#e4e7ee,#24304d);
+--ink:light-dark(#040E26,#eef1f8);--body:light-dark(#2D3748,#c9d1e2);--mute:light-dark(#5b6578,#9aa5bd);--navy:light-dark(#193B82,#9db8f2);--navyfill:#193B82;--deep:#040E26;
+--gold:light-dark(#86651A,#d9b660);--green:#3AA757;--greenbg:light-dark(#eaf6ee,#122d1d);--amberbg:light-dark(#fdf4e1,#33280f);--bluebg:light-dark(#eef2fb,#16213f);
+--shadow:0 1px 2px rgba(4,14,38,.05),0 10px 30px rgba(4,14,38,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.7 Poppins,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brandh{font-family:"Alegreya Sans",system-ui,sans-serif;color:var(--ink)}
+a{color:var(--navy);text-underline-offset:3px}
+b,strong{color:var(--ink);font-weight:600}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .in{max-width:1320px;margin:auto;display:flex;align-items:center;gap:28px;padding:12px max(3vw,16px);min-height:76px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.logo img{height:46px;display:block}
+.logo .lw{display:block}.logo .ld{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lw{display:none}:root:not([data-theme=light]) .logo .ld{display:block}}
+:root[data-theme=dark] .logo .lw{display:none}:root[data-theme=dark] .logo .ld{display:block}
+.logo span{font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:20px;color:var(--ink);border-left:1px solid var(--line);padding-left:14px}
+.roles{display:flex;gap:6px}
+.roles a{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--body);font-size:15.5px;white-space:nowrap}
+.roles a:hover{color:var(--navy)}
+.roles a[aria-current=true]{color:var(--navy);font-weight:600;background:var(--bluebg)}
+.sbtn{margin-left:auto;display:flex;align-items:center;gap:10px;padding:10px 18px;border:0;border-radius:999px;background:var(--deep);color:#fff;cursor:pointer;min-height:46px;font-weight:500}
+.sbtn:hover{background:#193B82}
+.sbtn kbd{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+kbd{font:600 12px/1 Poppins,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 6px;background:var(--bg);color:var(--mute)}
+/* hero */
+.hero{position:relative;padding:clamp(44px,6vw,88px) max(3vw,16px) clamp(70px,7vw,100px);overflow-x:clip;background:linear-gradient(180deg,var(--bg) 0%,var(--cream) 100%)}
+.hero .in{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5vw,62px);line-height:1.02;margin:0 0 16px;font-weight:800;color:var(--navy);text-wrap:balance}
+.hero p.lead{font-size:18px;color:var(--body);margin:0 0 28px;max-width:52ch}
+.big{position:relative;max-width:620px}
+.big input{width:100%;height:60px;border:1px solid var(--line);border-radius:999px;padding:0 22px 0 54px;font-size:16.5px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
+.big>svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.drop{position:absolute;left:0;right:0;top:68px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(4,14,38,.18);z-index:20;max-height:min(430px,calc(100vh - 200px));overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 0}
+.drop .dhead{padding:8px 12px 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.drop .more{position:sticky;bottom:0;display:flex;justify-content:center;gap:8px;margin:6px -6px 0;padding:12px;background:var(--bg);border-top:1px solid var(--line);font-weight:600;color:var(--navy);text-decoration:none;font-size:14.5px}
+.drop .more:hover{background:var(--bluebg)}
+.drop .hit span span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;background:var(--bg)}
+.chips a:hover{border-color:var(--navy);color:var(--navy)}
+.shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(4,14,38,.22);border:1px solid var(--line);background:#fff;margin:0}
+.shot img{display:block;width:100%}
+/* sections */
+.wrap{max-width:1320px;margin:auto;padding:0 max(3vw,16px)}
+.sec{padding:clamp(40px,5vw,72px) 0}
+.sec h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.sub{color:var(--body);margin:0 0 26px;max-width:70ch}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:-56px;position:relative}
+.rc{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;color:var(--body);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.rc:hover{transform:translateY(-3px);border-color:var(--navy)}
+.rc .ic{width:50px;height:50px;border-radius:14px;background:var(--bluebg);color:var(--navy);display:grid;place-items:center}
+.rc .ic svg{width:26px;height:26px}
+.rc b{font-family:"Alegreya Sans",sans-serif;font-size:24px;font-weight:800;color:var(--ink)}
+.rc p{margin:0;font-size:15px}
+.rc small{margin-top:auto;display:inline-flex;align-self:flex-start;color:#fff;background:var(--deep);border-radius:999px;padding:7px 14px;font-weight:500;font-size:14px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.li{display:flex;gap:14px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.li:hover b{color:var(--navy)}
+.li .tag{flex:none;width:108px;text-align:center;font-size:12px;font-weight:600;padding:3px 0;border-radius:999px;background:var(--cream);color:var(--gold);margin-top:3px}
+.li span{display:block;font-size:14.5px;line-height:1.5}
+.li b{font-size:16px}
+.cream{background:var(--cream)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.ft{display:flex;flex-direction:column;background:var(--bg);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--body);border:1px solid var(--line);transition:border-color .15s}
+.ft:hover{border-color:var(--navy)}
+.ft img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.ft div{padding:16px 18px}
+.ft b{display:block;font-family:"Alegreya Sans",sans-serif;font-size:20px;font-weight:700;margin-bottom:4px}
+.ft span{font-size:14.5px}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+.hc .ic{width:46px;height:46px;border-radius:14px;background:var(--bluebg);color:var(--navy);display:grid;place-items:center;margin-bottom:6px}
+.hc .tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--gold)}
+.hc b{font-family:"Alegreya Sans",sans-serif;font-size:21px;font-weight:700;line-height:1.2}
+.hc p{margin:0;flex:1}
+.hc a{margin-top:8px;font-weight:600;text-decoration:none}
+.hc a:hover{text-decoration:underline}
+/* role landing */
+.rhead{background:var(--cream);border-bottom:1px solid var(--line)}
+.rhead .wrap{padding-top:clamp(30px,4vw,56px);padding-bottom:clamp(26px,3vw,40px)}
+.rhead h1{font-size:clamp(36px,4vw,52px);margin:0 0 8px;line-height:1.05;font-weight:800;color:var(--navy)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.cat{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.cat h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;font-weight:700}
+.cat h3 .ic{width:36px;height:36px;border-radius:10px;background:var(--bluebg);color:var(--navy);display:grid;place-items:center}
+.cat h3 em{font-style:normal;margin-left:auto;font-family:Poppins,sans-serif;font-size:12.5px;color:var(--mute);font-weight:500}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li a{display:flex;gap:10px;padding:7px 0;text-decoration:none;color:var(--body);font-size:15px;line-height:1.45;border-top:1px dashed var(--line)}
+.cat li:first-child a{border-top:0}
+.cat li a:hover{color:var(--navy)}
+.cat li a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:.62em}
+/* article */
+.doc{max-width:1320px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr) 210px;gap:clamp(20px,3vw,48px);padding:28px max(3vw,16px) 80px}
+.doc.notoc{grid-template-columns:270px minmax(0,1fr)}
+.doc.notoc article,.doc.notoc .rel,.doc.notoc .pager{max-width:960px}
+.nav{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:4px 6px 20px 0;font-size:14.5px}
+.nav input{width:100%;height:42px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--panel);font-size:16px;margin-bottom:12px}
+.nav details{border-bottom:1px solid var(--line)}
+.nav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:11px 6px;font-weight:600;color:var(--ink)}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
+.nav details[open] summary::after{transform:rotate(45deg)}
+.nav a{display:block;padding:6px 10px;margin:0 0 2px;border-radius:8px;text-decoration:none;color:var(--body);line-height:1.4}
+.nav a:hover{background:var(--panel);color:var(--ink)}
+.nav a[aria-current=true]{background:var(--bluebg);color:var(--navy);font-weight:600}
+.nav details>div{padding-bottom:8px}
+.crumb{font-size:14px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.crumb a{text-decoration:none;color:var(--mute)}.crumb a:hover{color:var(--navy)}
+article h1{font-size:clamp(34px,3.6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;color:var(--navy);text-wrap:balance}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font-size:14px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--cream);color:var(--gold)}
+.pill svg{width:16px;height:16px}
+.lede{font-size:18.5px;line-height:1.6;color:var(--body);margin:0 0 28px;max-width:66ch}
+article h2{font-size:26px;margin:38px 0 10px;font-weight:700;scroll-margin-top:100px}
+article p,article li{max-width:72ch}
+article ul{padding-left:20px}article ul li{margin:7px 0}
+article ul li::marker{color:var(--green)}
+ol.st{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.st>li{counter-increment:s;position:relative;padding:4px 0 16px 52px;max-width:74ch}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--navyfill);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}
+ol.st>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:2px;background:var(--line)}
+figure.fig{margin:24px 0 30px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+figure.fig button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+figure.fig img{display:block;width:100%;height:auto}
+figure.fig img[src*="w_mobile_inbox"],figure.fig img[src*="w_mobile_submit"]{max-height:620px;object-fit:contain;background:#fff}
+figure.fig figcaption{padding:14px 18px;background:var(--bg);border-top:1px solid var(--line);font-size:14.5px}
+.cap{color:var(--mute)}
+.lg{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px}
+.lg li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;color:var(--body)}
+.lg i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.call{display:flex;gap:12px;border-radius:16px;padding:15px 18px;margin:22px 0;max-width:74ch}
+.call svg{margin-top:3px}
+.call>div>b:first-child{display:block;margin-bottom:2px}
+.call.tip{background:var(--greenbg)}.call.tip svg{color:var(--green)}
+.call.note{background:var(--bluebg)}.call.note svg{color:var(--navy)}
+.call.warn{background:var(--amberbg)}.call.warn svg{color:var(--gold)}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--mute)}
+.toc a.on{border-color:var(--green);color:var(--ink);font-weight:600}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.pager a{border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-decoration:none;color:var(--ink);font-weight:500}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.pager .nx{text-align:right}
+.rel{margin-top:40px;padding:22px 24px;border-radius:18px;background:var(--cream)}
+.rel h3{margin:0 0 8px;font-size:20px}
+.rel a{display:block;padding:5px 0;text-decoration:none}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:3px}
+.bar{height:10px;background:var(--panel);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.mbtn{display:none;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);margin-bottom:16px;min-height:44px;cursor:pointer}
+/* palette */
+.pal{position:fixed;inset:0;z-index:60;background:rgba(4,14,38,.5);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+.pal.on{display:flex}
+.pbox{width:min(720px,100%);background:var(--bg);border-radius:22px;box-shadow:0 30px 80px rgba(4,14,38,.35);overflow:hidden;display:flex;flex-direction:column;max-height:78vh}
+.pin{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.pin input{flex:1;height:64px;border:0;background:none;font-size:18px;outline:none}
+.pres{overflow:auto;padding:8px}
+.pres h4{margin:12px 12px 4px;font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.hit{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--body)}
+.hit .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bluebg);display:grid;place-items:center;color:var(--navy)}
+.hit b{display:block}.hit span{display:block;font-size:14px;line-height:1.45}
+.hit[aria-selected=true],.hit:hover{background:var(--panel)}
+.hit mark{background:color-mix(in srgb,var(--green) 25%,transparent);color:inherit;border-radius:3px}
+.pfoot{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(4,14,38,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border-radius:12px;background:#fff}
+footer{background:var(--deep);color:#c6cee0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;padding-top:34px;padding-bottom:34px}
+footer a{color:#fff;text-decoration:none;margin-right:22px}
+footer a:hover{text-decoration:underline}
+footer img{height:44px}
+[hidden]{display:none!important}
+.call.ok{background:#EEF7F0;border-color:#BFDCC6}.call.ok .i{color:#2E7D46}
+.call.pre{background:#F4F6FB;border-color:#D5DDEE}
+.applies{display:inline-block;font-size:14px;background:var(--cream,#F9F3E3);border-radius:8px;padding:6px 12px;margin:0 0 8px}
+.lbx{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#040E26;font-size:26px;line-height:1;cursor:pointer}
+.lb figcaption{color:#fff;margin-top:10px;text-align:center;font-size:15px}
+.lb .lbin{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.reviewed{font-size:13px;color:var(--mute)}
+.ckr{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+@media print{.hdr,footer,.nav,.toc,.mbtn,.pager,.rel,.crumb,.pal,.lb,.sbtn{display:none!important}.doc,.doc.notoc{display:block!important}body{background:#fff;color:#000;font-size:11pt}article{max-width:none}figure,.call,ol.st>li{break-inside:avoid}h2{break-after:avoid}.fig img{max-width:100%;height:auto}a{color:#000}.fig button{border:0;padding:0}.check input{print-color-adjust:exact}}
+@media(max-width:1180px){.doc{grid-template-columns:250px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:960px){.help{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}.shot{display:none}.rcards{grid-template-columns:minmax(0,1fr);margin-top:24px}.list{grid-template-columns:minmax(0,1fr)}
+.doc,.doc.notoc{grid-template-columns:minmax(0,1fr)}.nav{display:none;position:static;max-height:none}.nav.open{display:block}.mbtn{display:inline-flex}
+.sbtn .t,.sbtn kbd{display:none}.logo span{display:none}.hdr .in{gap:14px}}
+@media(max-width:640px){.hdr .in{flex-wrap:wrap;gap:10px}.logo img{height:38px}.roles{order:3;width:100%;justify-content:space-between}.roles a{flex:1;justify-content:center;padding:7px 6px;font-size:14px}.pager{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="in">
+  <a class="logo" href="#home" aria-label="ReachLMS Guides home"><img class="lw" src="img/reachlms-logo-dark.svg" alt="ReachLMS by YouMultiply"><img class="ld" src="img/reachlms-logo-white.svg" alt="ReachLMS by YouMultiply"><span>Help Centre</span></a>
+  <nav class="roles" aria-label="Choose your role">
+    <a href="#students" data-r="student"><svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Students</a>
+    <a href="#faculty" data-r="faculty"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Instructors</a>
+    <a href="#admins" data-r="admin"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>Administrators</a>
+  </nav>
+  <button class="sbtn" id="openPal" aria-label="Search guides"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Search guides</span><kbd id="kh">Ctrl K</kbd></button>
+</div></header>
+<main id="view"></main>
+<footer><div class="wrap">
+  <img src="img/reachlms-logo-white.svg" alt="ReachLMS by YouMultiply">
+  <p style="margin:0;max-width:40ch">Built on open-source Canvas LMS, with ReachLMS tools and services.</p><div><a href="https://www.reachlms.com/">reachlms.com</a><a href="https://www.reachlms.com/features/">Features</a><a href="https://www.reachlms.com/contact/">Contact us</a><a href="https://app.reachlms.com/">Log in</a></div>
+</div></footer>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search guides"><div class="pbox">
+  <div class="pin"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-label="Search all guides" placeholder="Search all guides, for example late policy, submit a file or rubric" autocomplete="off" aria-controls="pres"><kbd>Esc</kbd></div>
+  <div class="pres" id="pres" role="listbox"></div>
+  <div class="pfoot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+</div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><button type="button" class="lbx" id="lbx" aria-label="Close enlarged screenshot">&times;</button><div class="lbin"><img alt=""><figcaption id="lbc"></figcaption></div></div>
+
+<script>
+{
+/* ---------- content helpers ---------- */
+const ICON={
+ tip:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>',
+ note:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>',
+ ok:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+ warn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>'};
+const slug=s=>s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+window.G=[];
+window.RL={
+ art:(role,cat,id,t,s,kw,body)=>G.push({role,cat,id,t,s,kw,body}),
+ P:t=>`<p>${t}</p>`,
+ H:t=>`<h2 id="${slug(t)}">${t}</h2>`,
+ steps:a=>`<ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,
+ ul:a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,
+ kbd:k=>`<kbd>${k}</kbd>`,
+ fig:(n,cap)=>{const L=(window.LEG||{})[n]||[];return `<figure class="fig"><button type="button" data-zoom="img/${n}.jpg" aria-label="Enlarge screenshot: ${cap}"><img src="img/${n}.jpg" alt="${cap}" loading="lazy" width="1800" height="1125"></button><figcaption><span class="cap">${cap}</span>${L.length?`<ul class="lg">${L.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul>`:''}</figcaption></figure>`},
+ tip:(t,b)=>`<div class="call tip">${ICON.tip}<div><b>${t}</b>${b}</div></div>`,
+ note:(t,b)=>`<div class="call note">${ICON.note}<div><b>${t}</b>${b}</div></div>`,
+ warn:(t,b)=>`<div class="call warn">${ICON.warn}<div><b>${t}</b>${b}</div></div>`,
+ ok:t=>`<div class="call ok">${ICON.ok}<div><b>Result</b>${t}</div></div>`,
+ pre:t=>`<div class="call pre">${ICON.note}<div><b>Before you start</b>${t}</div></div>`,
+ applies:t=>`<p class="applies"><b>Applies to:</b> ${t}</p>`,
+ L:id=>`<a href="#${id}" data-l="${id}">${id}</a>`,
+ checklist:items=>`<div class="bar" aria-hidden="true"><i id="pbar"></i></div><p id="ptext" class="cap"></p><div class="check">${items.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join('')}</div>`
+};
+}
+</script>
+<script src="legends.js"></script>
+<script src="content-students.js"></script>
+<script src="content-faculty.js"></script>
+<script src="content-admins.js"></script>
+<script>
+{
+const G=window.G;
+const ROLES={
+ student:{key:'students',name:'Students',title:'Student guide',desc:'Find your way around, hand in work, take quizzes, check your grades and keep in touch.',icon:'<svg class="i" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>'},
+ faculty:{key:'faculty',name:'Instructors',title:'Instructor guide',desc:'Build courses, set assignments and quizzes, grade in SpeedGrader and follow student progress.',icon:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'},
+ admin:{key:'admins',name:'Administrators',title:'Administrator guide',desc:'Manage courses, people, permissions, settings, themes and reports for your institution.',icon:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg>'}};
+const byKey=Object.fromEntries(Object.entries(ROLES).map(([k,v])=>[v.key,k]));
+const CI={ /* category icons */
+ 'Getting started':'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a12 12 0 0 1 11-8 12 12 0 0 1-8 11l-3 1-1-1 1-3Z"/>',
+ 'Course content':'<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4Z"/><path d="M8 8h6M8 12h6"/>',
+ 'Assignments & submissions':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="m9 15 2 2 4-4"/>',
+ 'Discussions':'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4Z"/>',
+ 'Quizzes':'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+ 'Grades & feedback':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ 'Communication':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ 'People & groups':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.5"/>',
+ 'Help':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+ 'Course setup':'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ 'Assignments & assessment':'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ 'Marking & grades':'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ 'Analytics & reports':'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+ 'Launch':'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+ 'Admin basics':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ 'Courses':'<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4Z"/>',
+ 'Users & enrolments':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M19 8v6M16 11h6"/>',
+ 'Roles & permissions':'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ 'Settings & branding':'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 2-1 2-2 0-1.5-1.5-1.5-1.5-3S14 15 15.5 15H18a4 4 0 0 0 4-4c0-5-4.5-9-10-9Z"/>',
+ 'Shared resources':'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+ 'Analytics & logs':'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+ 'Users':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.5"/>',
+ 'Reports & logs':'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+ 'Plans & extras':'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+ 'Integrations & plans':'<path d="M9 2v6M15 2v6M7 8h10v4a5 5 0 0 1-10 0V8ZM12 17v5"/>'};
+const icon=c=>`<svg class="i" viewBox="0 0 24 24">${CI[c]||CI['Course content']}</svg>`;
+const view=document.getElementById('view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+const cats=r=>[...new Set(G.filter(g=>g.role===r).map(g=>g.cat))];
+G.forEach(g=>{g.html=g.body().replace(/<a href="#([a-z0-9-]+)" data-l="\1">\1<\/a>/g,(m,id)=>{const x=G.find(y=>y.id===id);if(!x)console.warn('missing link',id);return `<a href="#${id}">${x?x.t:id}</a>`});g.text=strip(g.html);g.words=g.text.split(' ').length});
+
+/* ---------- search ---------- */
+function search(q,role){
+  const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean); if(!words.length) return [];
+  return G.filter(g=>!role||g.role===role).map(g=>{
+    const t=g.t.toLowerCase(),k=(g.kw+' '+g.cat).toLowerCase(),s=g.s.toLowerCase(),b=g.text.toLowerCase();let sc=0;
+    for(const w of words){let hit=0;if(t.includes(w)){sc+=t.startsWith(w)?12:9;hit=1}if(k.includes(w)){sc+=6;hit=1}if(s.includes(w)){sc+=3;hit=1}if(b.includes(w)){sc+=1;hit=1}if(!hit)return null}
+    return {g,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).map(x=>x.g);
+}
+const hl=(s,q)=>{let o=esc(s);q.trim().split(/\s+/).filter(w=>w.length>1).forEach(w=>{o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return o};
+const hit=(g,q,i)=>`<a class="hit" href="#${g.id}" role="option" id="h${i}" aria-selected="${i===0}"><span class="ic">${icon(g.cat)}</span><span><b>${hl(g.t,q)}</b><span>${ROLES[g.role].name} · ${g.cat}. ${esc(g.s)}</span></span></a>`;
+
+/* palette */
+const pal=document.getElementById('pal'),pq=document.getElementById('pq'),pres=document.getElementById('pres');let sel=0,cur=[];
+const POP=['s-submit-file','s-grades','s-quiz-take','f-speedgrader','f-gradebook','f-rubrics','f-modules','a-find-users','a-permissions'];
+function renderPal(){
+  const q=pq.value; sel=0;
+  if(!q.trim()){cur=POP.map(id=>G.find(g=>g.id===id)).filter(Boolean);pres.innerHTML='<h4>Popular</h4>'+cur.map((g,i)=>hit(g,'',i)).join('');return}
+  cur=search(q).slice(0,30);
+  if(!cur.length){pres.innerHTML=`<div class="empty">No guides match "${esc(q)}". Try fewer or different words.</div>`;return}
+  pq.setAttribute('aria-activedescendant','h0');pres.innerHTML=`<h4>${cur.length} result${cur.length>1?'s':''}</h4>`+cur.map((g,i)=>hit(g,q,i)).join('');
+}
+let palFrom=null;
+function openPal(v=''){palFrom=document.activeElement;pal.classList.add('on');pq.value=v;renderPal();setTimeout(()=>pq.focus(),10)}
+function closePal(){if(!pal.classList.contains('on'))return;pal.classList.remove('on');palFrom&&palFrom.focus&&palFrom.focus()}
+pal.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();pq.focus()}});
+function move(d){const h=[...pres.querySelectorAll('.hit')];if(!h.length)return;sel=(sel+d+h.length)%h.length;h.forEach((e,i)=>e.setAttribute('aria-selected',i===sel));pq.setAttribute('aria-activedescendant',h[sel].id);h[sel].scrollIntoView({block:'nearest'})}
+pq.addEventListener('input',renderPal);
+pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'){const h=pres.querySelectorAll('.hit')[sel];if(h){location.hash=h.getAttribute('href').slice(1);closePal()}}else if(e.key==='Escape')closePal()});
+pal.addEventListener('click',e=>{if(e.target===pal)closePal();if(e.target.closest('.hit'))closePal()});
+document.getElementById('openPal').addEventListener('click',()=>openPal());
+const mac=/Mac|iPhone|iPad/.test(navigator.platform);document.getElementById('kh').textContent=mac?'⌘ K':'Ctrl K';
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal()}else if(e.key==='Escape'){closePal();typeof closeLb==='function'&&closeLb()}});
+
+/* ---------- views ---------- */
+function home(){
+  const n=r=>G.filter(g=>g.role===r).length;
+  const pop=['s-submit-file','s-grades','s-quiz-take','s-inbox','f-speedgrader','f-gradebook','f-rubrics','f-dates','a-find-users','a-permissions'].map(id=>G.find(g=>g.id===id)).filter(Boolean);
+  view.innerHTML=`
+  <section class="hero"><div class="in">
+    <div>
+      <p class="eyebrow">ReachLMS Help Centre</p>
+      <h1>How can we help?</h1>
+      <p class="lead">Find step-by-step help for learning, teaching and managing ReachLMS. Choose your role or search for a task.</p>
+      <div class="big"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hq" type="search" role="combobox" aria-expanded="false" aria-controls="hdrop" aria-autocomplete="list" placeholder="Search ${G.length} guides" aria-label="Search all guides" autocomplete="off">
+        <div class="drop" id="hdrop" role="listbox" aria-label="Search results" hidden></div></div>
+      <div class="chips">${[['Submit a file','s-submit-file'],['Check grades','s-grades'],['Grade in SpeedGrader','f-speedgrader'],['Create a rubric','f-rubrics'],['Late policies','f-late-policies'],['Permissions','a-permissions']].map(([t,id])=>`<a href="#${id}">${t}</a>`).join('')}</div>
+    </div>
+    <figure class="shot"><img src="img/hero.jpg" alt="A ReachLMS course home page"></figure>
+  </div></section>
+  <div class="wrap"><div class="rcards">${Object.entries(ROLES).map(([r,v])=>`<a class="rc" href="#${v.key}"><span class="ic">${v.icon}</span><b>${v.title}</b><p>${v.desc}</p><small>${n(r)} guides</small></a>`).join('')}</div></div>
+  <section class="sec"><div class="wrap"><p class="eyebrow">New to ReachLMS?</p><h2>Start with these guides</h2><p class="sub">The tasks most people need in their first weeks.</p>
+    <div class="list">${pop.map(g=>`<a class="li" href="#${g.id}"><span class="tag">${ROLES[g.role].name}</span><span><b>${g.t}</b><span>${esc(g.s)}</span></span></a>`).join('')}</div></div></section>
+  <section class="sec cream"><div class="wrap"><p class="eyebrow">For Christian education</p><h2>ReachLMS tools and integrations</h2><p class="sub">What each tool does and how to use it. Availability depends on your institution's plan and settings.</p>
+    <div class="feat">${[['ReachLMS mobile app','s-mobile','w_mobile_feature','Download courses to study offline, with messages and push notifications.'],['Analytics Hub','a-analytics','a_analytics_students','At-risk students, course effectiveness and assessment results.'],['Integrated Assignment Annotation','f-annotation','w_annotation','Feedback comments linked to the place in the work.'],['Logos Library and EVERYWORD','s-logos','w_logos','Book time in the Logos library and read with EVERYWORD.']].map(([t,id,img,d])=>`<a class="ft" href="#${id}"><img src="img/${img}.jpg" alt="" loading="lazy"><div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap"><p class="eyebrow">Still need help?</p><h2>Ask the right person</h2><p class="sub">Who to contact depends on what you need.</p>
+    <div class="help">
+      <div class="hc"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4Z"/><path d="M8 8h6M8 12h6"/></svg></span><span class="tag">Course</span><b>Deadlines, content and grades</b><p>Message your instructor from Inbox.</p><a href="#s-inbox">Send a message</a></div>
+      <div class="hc"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="tag">Account</span><b>Enrolment, missing courses and passwords</b><p>Contact your institution's registrar or support team.</p><a href="#s-login">Reset your password</a></div>
+      <div class="hc"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><span class="tag">ReachLMS</span><b>Something is not working</b><p>Select Help in Global Navigation to see your institution's support options.</p><a href="#s-troubleshooting">Troubleshooting</a></div>
+    </div></div></section>`;
+  const hq=document.getElementById('hq'),hd=document.getElementById('hdrop');
+  hq.addEventListener('input',()=>{const q=hq.value;if(q.trim().length<2){hd.hidden=true;hq.setAttribute('aria-expanded','false');return}const all=search(q),r=all.slice(0,6);hd.hidden=false;hq.setAttribute('aria-expanded','true');if(r.length)hq.setAttribute('aria-activedescendant','h0');hd.innerHTML=r.length?`<div class="dhead">${all.length} guide${all.length>1?'s':''}</div>`+r.map((g,i)=>hit(g,q,i)).join('')+(all.length>r.length?`<a class="more" href="#" id="more">See all ${all.length} results</a>`:''):`<div class="empty">No guides match "${esc(q)}". Try another word.</div>`;const m=document.getElementById('more');m&&m.addEventListener('click',e=>{e.preventDefault();openPal(q)})});
+  hq.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=hd.querySelector('.hit');if(f)location.hash=f.getAttribute('href').slice(1)}});
+}
+function roleIndex(r){
+  const v=ROLES[r];
+  view.innerHTML=`<section class="rhead"><div class="wrap"><div class="crumb"><a href="#home">Guides</a><span>›</span><span>${v.name}</span></div>
+  <p class="eyebrow">${v.name}</p><h1>${v.title}</h1><p class="sub" style="margin-bottom:18px">${v.desc}</p>
+  <div class="big" style="max-width:520px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rq" type="search" placeholder="Filter ${v.name.toLowerCase()} guides…" aria-label="Filter guides" style="height:52px"></div></div></section>
+  <section class="sec"><div class="wrap"><div class="cats" id="rcats"></div></div></section>`;
+  const draw=q=>{const ok=q?new Set(search(q,r).map(g=>g.id)):null;
+    document.getElementById('rcats').innerHTML=cats(r).map(c=>{const it=G.filter(g=>g.role===r&&g.cat===c&&(!ok||ok.has(g.id)));if(!it.length)return'';return `<div class="cat"><h3><span class="ic">${icon(c)}</span>${c}<em>${it.length}</em></h3><ul>${it.map(g=>`<li><a href="#${g.id}">${g.t}</a></li>`).join('')}</ul></div>`}).join('')||`<div class="empty">Nothing matches. Try the main search.</div>`};
+  draw('');document.getElementById('rq').addEventListener('input',e=>draw(e.target.value));
+}
+function article(g){
+  const v=ROLES[g.role],list=G.filter(x=>x.role===g.role),i=list.indexOf(g),p=list[i-1],n=list[i+1];
+  const rel=G.filter(x=>x.role===g.role&&x.cat===g.cat&&x.id!==g.id).slice(0,5);
+  const mins=Math.max(1,Math.round(g.words/200));
+  view.innerHTML=`<div class="doc">
+  <aside class="nav" id="nav" aria-label="${v.name} guides"><input id="nf" type="search" placeholder="Filter this guide" aria-label="Filter guides">
+   <div id="navl">${cats(g.role).map(c=>`<details ${c===g.cat?'open':''}><summary>${icon(c)}<span>${c}</span></summary><div>${G.filter(x=>x.role===g.role&&x.cat===c).map(x=>`<a href="#${x.id}" ${x.id===g.id?'aria-current="true"':''}>${x.t}</a>`).join('')}</div></details>`).join('')}</div></aside>
+  <div>
+   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse the ${v.title.toLowerCase()}</button>
+   <div class="crumb"><a href="#home">Guides</a><span>›</span><a href="#${v.key}">${v.name}</a><span>›</span><span>${g.cat}</span></div>
+   <article><h1>${g.t}</h1>
+    <div class="meta"><span class="pill">${v.icon}${v.name}</span><span>${g.cat}</span><span>·</span><span>${mins} min read</span><span>·</span><span class="reviewed">Last reviewed 1 December 2026</span></div>
+    <p class="lede">${g.s}</p>${g.html}</article>
+   ${rel.length?`<div class="rel"><h3>More in ${g.cat}</h3>${rel.map(x=>`<a href="#${x.id}">${x.t}</a>`).join('')}</div>`:''}
+   <nav class="pager" aria-label="Previous and next guide">${p?`<a href="#${p.id}"><small>Previous</small>${p.t}</a>`:'<span></span>'}${n?`<a class="nx" href="#${n.id}"><small>Next</small>${n.t}</a>`:'<span></span>'}</nav>
+  </div>
+  <aside class="toc" id="toc"></aside></div>`;
+  {let n=0;view.querySelectorAll('article h2, article ol.st').forEach(e=>{if(e.tagName==='H2'){n=0;return}e.style.counterReset='s '+n;e.setAttribute('start',n+1);n+=e.children.length})}
+  const hs=[...view.querySelectorAll('article h2')];
+  const toc=document.getElementById('toc');
+  if(hs.length<2)view.querySelector('.doc').classList.add('notoc');
+  if(hs.length>1){toc.innerHTML='<b>On this page</b>'+hs.map(h=>`<a href="#${g.id}" data-t="${h.id}">${h.textContent}</a>`).join('');
+    toc.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView()}});
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===en.target.id))}})},{rootMargin:'-80px 0px -70% 0px'});hs.forEach(h=>io.observe(h));}
+  document.getElementById('nf').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#navl details').forEach(d=>{let any=false;d.querySelectorAll('a').forEach(a=>{const m=!q||a.textContent.toLowerCase().includes(q);a.hidden=!m;any=any||m});d.hidden=!any;if(q)d.open=true})});
+  const mb=document.getElementById('mbtn');mb.addEventListener('click',()=>{const nv=document.getElementById('nav');nv.classList.toggle('open');mb.setAttribute('aria-expanded',nv.classList.contains('open'))});
+  if(g.id==='f-checklist')checklist();
+}
+function checklist(){
+  let saved=[];try{saved=JSON.parse(localStorage.getItem('rl-launch2')||'[]')}catch(e){}
+  const bx=[...document.querySelectorAll('.check input')];
+  const up=()=>{const d=bx.filter(b=>b.checked).length;document.getElementById('pbar').style.width=(d/bx.length*100)+'%';document.getElementById('ptext').textContent=d===bx.length?'You have completed this checklist. Confirm access, dates and assessment settings before launch.':`${d} of ${bx.length} done. Progress is saved in this browser only, so reset it before you check your next course.`;try{localStorage.setItem('rl-launch2',JSON.stringify(bx.filter(b=>b.checked).map(b=>+b.dataset.i)))}catch(e){}};
+  bx.forEach(b=>{b.checked=saved.includes(+b.dataset.i);b.addEventListener('change',up)});up();
+  const rb=document.createElement('button');rb.type='button';rb.className='ckr';rb.textContent='Reset checklist';rb.addEventListener('click',()=>{bx.forEach(b=>b.checked=false);up()});document.querySelector('.check').after(rb);
+}
+function route(){
+  const h=location.hash.slice(1)||'home';const g=G.find(x=>x.id===h);
+  const role=g?g.role:byKey[h];
+  document.querySelectorAll('.roles a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===role));
+  if(g){article(g);document.title=g.t+' · ReachLMS Guides'}
+  else if(role){roleIndex(role);document.title=ROLES[role].title+' · ReachLMS Guides'}
+  else{home();document.title='ReachLMS Guides'}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+const lb=document.getElementById('lb');
+let lbFrom=null;
+function openLb(z){lbFrom=z;const im=z.querySelector('img');const i=lb.querySelector('img');i.src=z.dataset.zoom;i.alt=im?im.alt:'';document.getElementById('lbc').textContent=im?im.alt:'';lb.classList.add('on');document.getElementById('lbx').focus()}
+function closeLb(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');lbFrom&&lbFrom.focus()}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)openLb(z);else if(e.target.closest('#lb'))closeLb()});
+lb.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();document.getElementById('lbx').focus()}});
+window.closeLb=closeLb;
+}
+</script>
+</body>
+</html>
