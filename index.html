@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReachLMS Guides</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="theme-color" content="#193B82">
+<link rel="preload" as="image" href="img/m/hero.webp" imagesrcset="img/s/hero.webp 600w, img/m/hero.webp 1000w, img/hero.webp 1800w" imagesizes="(min-width:960px) 50vw, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /*
@@ -64,7 +71,7 @@ kbd{font:600 12px/1 Poppins,sans-serif;border:1px solid var(--line);border-botto
 .chips a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;background:var(--bg)}
 .chips a:hover{border-color:var(--navy);color:var(--navy)}
 .shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(4,14,38,.22);border:1px solid var(--line);background:#fff;margin:0}
-.shot img{display:block;width:100%}
+.shot img{display:block;width:100%;height:auto}
 /* sections */
 .wrap{max-width:1320px;margin:auto;padding:0 max(3vw,16px)}
 .sec{padding:clamp(40px,5vw,72px) 0}
@@ -254,7 +261,7 @@ window.RL={
  steps:a=>`<ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,
  ul:a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,
  kbd:k=>`<kbd>${k}</kbd>`,
- fig:(n,cap)=>{const L=(window.LEG||{})[n]||[];return `<figure class="fig"><button type="button" data-zoom="img/${n}.jpg" aria-label="Enlarge screenshot: ${cap}"><img src="img/${n}.jpg" alt="${cap}" loading="lazy" width="1800" height="1125"></button><figcaption><span class="cap">${cap}</span>${L.length?`<ul class="lg">${L.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul>`:''}</figcaption></figure>`},
+ fig:(n,cap)=>{const L=(window.LEG||{})[n]||[],z=(window.IMGSZ||{})[n]||[1800,1125];return `<figure class="fig"><button type="button" data-zoom="img/${n}.webp" aria-label="Enlarge screenshot: ${cap}"><img src="img/m/${n}.webp" srcset="img/s/${n}.webp 600w, img/m/${n}.webp 1000w, img/${n}.webp 1800w" sizes="(min-width:1180px) 760px, (min-width:960px) 66vw, 100vw" alt="${cap}" loading="lazy" decoding="async" width="${z[0]}" height="${z[1]}"></button><figcaption><span class="cap">${cap}</span>${L.length?`<ul class="lg">${L.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul>`:''}</figcaption></figure>`},
  tip:(t,b)=>`<div class="call tip">${ICON.tip}<div><b>${t}</b>${b}</div></div>`,
  note:(t,b)=>`<div class="call note">${ICON.note}<div><b>${t}</b>${b}</div></div>`,
  warn:(t,b)=>`<div class="call warn">${ICON.warn}<div><b>${t}</b>${b}</div></div>`,
@@ -359,13 +366,13 @@ function home(){
         <div class="drop" id="hdrop" role="listbox" aria-label="Search results" hidden></div></div>
       <div class="chips">${[['Submit a file','s-submit-file'],['Check grades','s-grades'],['Grade in SpeedGrader','f-speedgrader'],['Create a rubric','f-rubrics'],['Late policies','f-late-policies'],['Permissions','a-permissions']].map(([t,id])=>`<a href="#${id}">${t}</a>`).join('')}</div>
     </div>
-    <figure class="shot"><img src="img/hero.jpg" alt="A ReachLMS course home page"></figure>
+    <figure class="shot"><img src="img/m/hero.webp" srcset="img/s/hero.webp 600w, img/m/hero.webp 1000w, img/hero.webp 1800w" sizes="(min-width:960px) 50vw, 100vw" width="1800" height="1125" fetchpriority="high" decoding="async" alt="A ReachLMS course home page"></figure>
   </div></section>
   <div class="wrap"><div class="rcards">${Object.entries(ROLES).map(([r,v])=>`<a class="rc" href="#${v.key}"><span class="ic">${v.icon}</span><b>${v.title}</b><p>${v.desc}</p><small>${n(r)} guides</small></a>`).join('')}</div></div>
   <section class="sec"><div class="wrap"><p class="eyebrow">New to ReachLMS?</p><h2>Start with these guides</h2><p class="sub">The tasks most people need in their first weeks.</p>
     <div class="list">${pop.map(g=>`<a class="li" href="#${g.id}"><span class="tag">${ROLES[g.role].name}</span><span><b>${g.t}</b><span>${esc(g.s)}</span></span></a>`).join('')}</div></div></section>
   <section class="sec cream"><div class="wrap"><p class="eyebrow">For Christian education</p><h2>ReachLMS tools and integrations</h2><p class="sub">What each tool does and how to use it. Availability depends on your institution's plan and settings.</p>
-    <div class="feat">${[['ReachLMS mobile app','s-mobile','w_mobile_feature','Download courses to study offline, with messages and push notifications.'],['Analytics Hub','a-analytics','a_analytics_students','At-risk students, course effectiveness and assessment results.'],['Integrated Assignment Annotation','f-annotation','w_annotation','Feedback comments linked to the place in the work.'],['Logos Library and EVERYWORD','s-logos','w_logos','Book time in the Logos library and read with EVERYWORD.']].map(([t,id,img,d])=>`<a class="ft" href="#${id}"><img src="img/${img}.jpg" alt="" loading="lazy"><div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div></div></section>
+    <div class="feat">${[['ReachLMS mobile app','s-mobile','w_mobile_feature','Download courses to study offline, with messages and push notifications.'],['Analytics Hub','a-analytics','a_analytics_students','At-risk students, course effectiveness and assessment results.'],['Integrated Assignment Annotation','f-annotation','w_annotation','Feedback comments linked to the place in the work.'],['Logos Library and EVERYWORD','s-logos','w_logos','Book time in the Logos library and read with EVERYWORD.']].map(([t,id,img,d])=>`<a class="ft" href="#${id}"><img src="img/s/${img}.webp" alt="" loading="lazy" decoding="async" width="600" height="375"><div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap"><p class="eyebrow">Still need help?</p><h2>Ask the right person</h2><p class="sub">Who to contact depends on what you need.</p>
     <div class="help">
       <div class="hc"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4Z"/><path d="M8 8h6M8 12h6"/></svg></span><span class="tag">Course</span><b>Deadlines, content and grades</b><p>Message your instructor from Inbox.</p><a href="#s-inbox">Send a message</a></div>
@@ -404,6 +411,7 @@ function article(g){
   </div>
   <aside class="toc" id="toc"></aside></div>`;
   {let n=0;view.querySelectorAll('article h2, article ol.st').forEach(e=>{if(e.tagName==='H2'){n=0;return}e.style.counterReset='s '+n;e.setAttribute('start',n+1);n+=e.children.length})}
+  {const f=view.querySelector('article .fig img');if(f){f.loading='eager';f.setAttribute('fetchpriority','high')}}
   const hs=[...view.querySelectorAll('article h2')];
   const toc=document.getElementById('toc');
   if(hs.length<2)view.querySelector('.doc').classList.add('notoc');
