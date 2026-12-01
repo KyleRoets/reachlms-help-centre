@@ -153,7 +153,7 @@ ol.st>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;he
 ol.st>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:2px;background:var(--line)}
 figure.fig{margin:24px 0 30px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 figure.fig button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
-figure.fig img{display:block;width:100%;height:auto}
+figure.fig img{display:block;width:100%;height:auto;background:#EEF1F7}
 figure.fig img[src*="w_mobile_inbox"],figure.fig img[src*="w_mobile_submit"]{max-height:620px;object-fit:contain;background:#fff}
 figure.fig figcaption{padding:14px 18px;background:var(--bg);border-top:1px solid var(--line);font-size:14.5px}
 .cap{color:var(--mute)}
@@ -261,7 +261,7 @@ window.RL={
  steps:a=>`<ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,
  ul:a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,
  kbd:k=>`<kbd>${k}</kbd>`,
- fig:(n,cap)=>{const L=(window.LEG||{})[n]||[],z=(window.IMGSZ||{})[n]||[1800,1125];return `<figure class="fig"><button type="button" data-zoom="img/${n}.webp" aria-label="Enlarge screenshot: ${cap}"><img src="img/m/${n}.webp" srcset="img/s/${n}.webp 600w, img/m/${n}.webp 1000w, img/${n}.webp 1800w" sizes="(min-width:1180px) 760px, (min-width:960px) 66vw, 100vw" alt="${cap}" loading="lazy" decoding="async" width="${z[0]}" height="${z[1]}"></button><figcaption><span class="cap">${cap}</span>${L.length?`<ul class="lg">${L.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul>`:''}</figcaption></figure>`},
+ fig:(n,cap)=>{const L=(window.LEG||{})[n]||[],z=(window.IMGSZ||{})[n]||[1800,1125];return `<figure class="fig"><button type="button" data-zoom="img/${n}.webp" aria-label="Enlarge screenshot: ${cap}"><img src="img/m/${n}.webp" srcset="img/s/${n}.webp 600w, img/m/${n}.webp 1000w, img/l/${n}.webp 1400w, img/${n}.webp 1800w" sizes="(min-width:1180px) 700px, (min-width:960px) 62vw, 100vw" alt="${cap}" loading="lazy" decoding="async" width="${z[0]}" height="${z[1]}"></button><figcaption><span class="cap">${cap}</span>${L.length?`<ul class="lg">${L.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ul>`:''}</figcaption></figure>`},
  tip:(t,b)=>`<div class="call tip">${ICON.tip}<div><b>${t}</b>${b}</div></div>`,
  note:(t,b)=>`<div class="call note">${ICON.note}<div><b>${t}</b>${b}</div></div>`,
  warn:(t,b)=>`<div class="call warn">${ICON.warn}<div><b>${t}</b>${b}</div></div>`,
@@ -372,7 +372,7 @@ function home(){
   <section class="sec"><div class="wrap"><p class="eyebrow">New to ReachLMS?</p><h2>Start with these guides</h2><p class="sub">The tasks most people need in their first weeks.</p>
     <div class="list">${pop.map(g=>`<a class="li" href="#${g.id}"><span class="tag">${ROLES[g.role].name}</span><span><b>${g.t}</b><span>${esc(g.s)}</span></span></a>`).join('')}</div></div></section>
   <section class="sec cream"><div class="wrap"><p class="eyebrow">For Christian education</p><h2>ReachLMS tools and integrations</h2><p class="sub">What each tool does and how to use it. Availability depends on your institution's plan and settings.</p>
-    <div class="feat">${[['ReachLMS mobile app','s-mobile','w_mobile_feature','Download courses to study offline, with messages and push notifications.'],['Analytics Hub','a-analytics','a_analytics_students','At-risk students, course effectiveness and assessment results.'],['Integrated Assignment Annotation','f-annotation','w_annotation','Feedback comments linked to the place in the work.'],['Logos Library and EVERYWORD','s-logos','w_logos','Book time in the Logos library and read with EVERYWORD.']].map(([t,id,img,d])=>`<a class="ft" href="#${id}"><img src="img/s/${img}.webp" alt="" loading="lazy" decoding="async" width="600" height="375"><div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div></div></section>
+    <div class="feat">${[['ReachLMS mobile app','s-mobile','card_mobile','Download courses to study offline, with messages and push notifications.'],['Analytics Hub','a-analytics','card_analytics','At-risk students, course effectiveness and assessment results.'],['Integrated Assignment Annotation','f-annotation','w_annotation','Feedback comments linked to the place in the work.'],['Logos Library and EVERYWORD','s-logos','w_logos','Book time in the Logos library and read with EVERYWORD.']].map(([t,id,img,d])=>`<a class="ft" href="#${id}"><img src="img/m/${img}.webp" srcset="img/s/${img}.webp 600w, img/m/${img}.webp 1000w, img/l/${img}.webp 1400w, img/${img}.webp 1800w" sizes="(min-width:1180px) 310px, (min-width:960px) 25vw, (min-width:640px) 50vw, 100vw" alt="" loading="lazy" decoding="async" width="600" height="375"><div><b>${t}</b><span>${d}</span></div></a>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap"><p class="eyebrow">Still need help?</p><h2>Ask the right person</h2><p class="sub">Who to contact depends on what you need.</p>
     <div class="help">
       <div class="hc"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4Z"/><path d="M8 8h6M8 12h6"/></svg></span><span class="tag">Course</span><b>Deadlines, content and grades</b><p>Message your instructor from Inbox.</p><a href="#s-inbox">Send a message</a></div>
@@ -411,7 +411,7 @@ function article(g){
   </div>
   <aside class="toc" id="toc"></aside></div>`;
   {let n=0;view.querySelectorAll('article h2, article ol.st').forEach(e=>{if(e.tagName==='H2'){n=0;return}e.style.counterReset='s '+n;e.setAttribute('start',n+1);n+=e.children.length})}
-  {const f=view.querySelector('article .fig img');if(f){f.loading='eager';f.setAttribute('fetchpriority','high')}}
+  view.querySelectorAll('article .fig img').forEach((f,i)=>{f.loading='eager';f.setAttribute('fetchpriority',i<2?'high':'low')});
   const hs=[...view.querySelectorAll('article h2')];
   const toc=document.getElementById('toc');
   if(hs.length<2)view.querySelector('.doc').classList.add('notoc');
@@ -439,6 +439,12 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
+/* warm the first screenshots of a guide when the pointer rests on a link to it */
+const warmed=new Set();
+const pick=()=>{const w=Math.min(innerWidth,1180)>=960?700:innerWidth;const px=w*(devicePixelRatio||1);return px<=600?'img/s/':px<=1000?'img/m/':px<=1400?'img/l/':'img/'};
+const warm=e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(warmed.has(id))return;warmed.add(id);const g=G.find(x=>x.id===id);if(!g)return;[...g.html.matchAll(/img\/m\/(\w+)\.webp/g)].slice(0,2).forEach(m=>{const i=new Image();i.decoding='async';i.src=pick()+m[1]+'.webp'})};
+document.addEventListener('pointerover',warm,{passive:true});document.addEventListener('touchstart',warm,{passive:true});
+document.addEventListener('focusin',warm);
 const lb=document.getElementById('lb');
 let lbFrom=null;
 function openLb(z){lbFrom=z;const im=z.querySelector('img');const i=lb.querySelector('img');i.src=z.dataset.zoom;i.alt=im?im.alt:'';document.getElementById('lbc').textContent=im?im.alt:'';lb.classList.add('on');document.getElementById('lbx').focus()}

@@ -34,4 +34,4 @@ Guides show "Last reviewed 1 December 2026". Update that date in `index.html` wh
 
 ## Adding or replacing a screenshot
 
-Save the image as WebP in all three sizes with the same file name (`img/name.webp`, `img/m/name.webp`, `img/s/name.webp`), then add its width and height to `window.IMGSZ` at the end of `legends.js`. Use a new file name when replacing an image so browsers do not show a cached copy.
+Save the image as WebP in all four sizes with the same file name (`img/name.webp`, `img/l/name.webp`, `img/m/name.webp`, `img/s/name.webp`), then add its width and height to `window.IMGSZ` at the end of `legends.js`. Use a new file name when replacing an image so browsers do not show a cached copy.
