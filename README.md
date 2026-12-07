@@ -8,7 +8,7 @@ Step-by-step guides for students, instructors and administrators using ReachLMS,
 | --- | --- |
 | `index.html` | The site: layout, styles, search, routing and page templates |
 | `content-students.js` | Student guides (33) |
-| `content-faculty.js` | Instructor guides (48) |
+| `content-faculty.js` | Instructor guides (49) |
 | `content-admins.js` | Administrator guides (26) |
 | `legends.js` | Numbered callout labels for each annotated screenshot |
 | `img/` | Screenshots and feature images as WebP: full size (1800px) in `img/`, 1000px in `img/m/` and 600px in `img/s/`. The browser picks the smallest size that looks sharp. |
