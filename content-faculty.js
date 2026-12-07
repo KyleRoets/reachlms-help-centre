@@ -186,7 +186,7 @@ F('Course content','f-pages','Create and manage pages',
 'pages create page front page page history send to copy to',
 ()=>`
 ${fig('t_pages','Pages in a course.')}
-${steps(['Select <b>Pages</b>, then <b>+ Page</b>.','Give the page a title and add your content. For help with the editor, see '+L('f-editor')+'.','Select <b>Save</b>. Publish the page from the page itself, or from Modules.'])}
+${steps(['Select <b>Pages</b>, then <b>+ Page</b>.','Give the page a title and add your content. For help with the editor, see '+L('f-editor')+'. To add a YouTube or Vimeo video, see '+L('f-embed-video')+'.','Select <b>Save</b>. Publish the page from the page itself, or from Modules.'])}
 ${fig('t_page_options_menu','Page options.')}
 ${P('On a page, select the three dots to <b>Delete</b>, <b>View page history</b>, <b>Use as Front page</b>, <b>Send To...</b> or <b>Copy To...</b>. Page history lets you see and restore earlier versions.')}`);
 
@@ -195,7 +195,7 @@ F('Course content','f-editor','Use the content editor',
 'editor rich content links images media documents accessibility checker html fullscreen word count',
 ()=>`
 ${fig('t_page_edit','The editor on a page.')}
-${ul(['Use the menus (<b>Edit</b>, <b>View</b>, <b>Insert</b>, <b>Format</b>, <b>Tools</b>, <b>Table</b>) and the toolbar for headings, bold, colours, lists and more.','Choose <b>Paragraph</b> and then a heading level for headings, instead of making text bold. Screen readers use headings to move around a page.','The bottom bar shows the word count, the <b>Accessibility checker</b>, the HTML editor and full screen.'])}
+${ul(['Use the menus (<b>Edit</b>, <b>View</b>, <b>Insert</b>, <b>Format</b>, <b>Tools</b>, <b>Table</b>) and the toolbar for headings, bold, colours, lists and more.','Choose <b>Paragraph</b> and then a heading level for headings, instead of making text bold. Screen readers use headings to move around a page.','The bottom bar shows the word count, the <b>Accessibility checker</b>, the HTML editor and full screen. To embed a YouTube or Vimeo video with the HTML editor, see '+L('f-embed-video')+'.'])}
 ${H('Add links, images and media')}
 ${fig('t_rce_links','The Links menu.')}
 ${P('<b>Links</b> offers <b>Course Link</b> (any item in your course) and <b>External Link</b>.')}
@@ -209,6 +209,38 @@ ${P('Select <b>Accessibility checker</b> at the bottom of the editor. It lists p
 ${H('Page options')}
 ${fig('t_page_edit_options','Options under the editor on a page.')}
 ${P('Under the editor you can choose who can edit the page, tick <b>Add to student to-do</b>, set <b>Assign Access</b> dates and tick <b>Notify users that this content has changed</b>. Then select <b>Save</b>.')}`);
+
+F('Course content','f-embed-video','Embed a YouTube or Vimeo video in a page',
+'Copy a video\'s embed code from YouTube or Vimeo and paste it into a page with the HTML editor, so students can watch it without leaving ReachLMS.',
+'embed video youtube vimeo iframe embed code html editor page share copy paste',
+()=>`
+${pre('You need the video open on YouTube or Vimeo. The video\'s owner must allow embedding, and the video must not be private. On YouTube, <b>Public</b> or <b>Unlisted</b> videos work.')}
+${H('Get the embed code from YouTube')}
+${fig('t_embed_yt_page','A YouTube video page.')}
+${steps(['Open the video on YouTube.','Select <b>Share</b> below the video.'])}
+${fig('t_embed_yt_share','The YouTube Share window.')}
+${steps(['Select <b>Embed</b>. It is the first option in the row.'])}
+${fig('t_embed_yt_code','The YouTube Embed Video window.')}
+${steps(['Select <b>Copy</b> at the bottom right. The whole code, from &lt;iframe to &lt;/iframe&gt;, is copied for you.'])}
+${tip('Start the video at a set time','Tick <b>Start at</b> and enter a time before you select <b>Copy</b>. Under <b>EMBED OPTIONS</b> you can also hide the player controls.')}
+${H('Get the embed code from Vimeo')}
+${fig('t_embed_vm_page','A Vimeo video page.')}
+${steps(['Open the video on Vimeo.','Point at the video. A column of buttons appears on the right of the player.','Select the <b>Embed</b> button, the one marked &lt;/&gt;.'])}
+${fig('t_embed_vm_code','The Vimeo Embed panel.')}
+${steps(['Select <b>Copy</b> next to the embed code.'])}
+${note('No embed button?','The video\'s owner has turned embedding off, or limited it to certain websites. Ask the owner to allow embedding on your ReachLMS web address, or add a link to the video instead.')}
+${H('Paste the code into a page')}
+${fig('t_embed_editor','A new page in the editor.')}
+${steps(['In your course, select <b>Pages</b>, then <b>+ Page</b>. To add a video to an existing page, open it and select <b>Edit</b>.','Type the <b>Page title</b> and any text you want above the video.','Select the &lt;/&gt; button at the bottom right of the editor to switch to the HTML editor.'])}
+${fig('t_embed_code','The HTML editor with a YouTube embed code pasted in.')}
+${steps(['Click where you want the video to appear, start a new line and paste the code (Ctrl+V, or Cmd+V on a Mac). Paste the whole code and do not change it.','Select &lt;/&gt; again to go back to the rich text editor, if you want to add more text.'])}
+${fig('t_embed_save','The buttons at the bottom of the page editor.')}
+${steps(['Select <b>Save &amp; publish</b> to show the page to students now, or <b>Save</b> to keep it unpublished.'])}
+${H('Check the video plays')}
+${fig('t_embed_result','The finished page with a YouTube and a Vimeo video.')}
+${steps(['Open the page and press play on each video.','Select <b>View as Student</b> at the top right and check the videos again. See '+L('f-student-view')+'.'])}
+${ok('The videos play inside the page, so students do not need to leave ReachLMS.')}
+${tip('Add more than one video','Paste each embed code on its own line, with a short heading above it so students know what they are watching.')}`);
 
 F('Course content','f-files','Upload and manage files',
 'Upload files, organise them in folders and control who can see them.',
