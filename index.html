@@ -458,6 +458,8 @@ window.closeLb=closeLb;
 <script type="text/javascript">!function(e,t,n){function a(){var e=t.getElementsByTagName("script")[0],n=t.createElement("script");n.type="text/javascript",n.async=!0,n.src="https://beacon-v2.helpscout.net",e.parentNode.insertBefore(n,e)}if(e.Beacon=n=function(t,n,a){e.Beacon.readyQueue.push({method:t,options:n,data:a})},n.readyQueue=[],"complete"===t.readyState)return a();e.attachEvent?e.attachEvent("onload",a):e.addEventListener("load",a,!1)}(window,document,window.Beacon||function(){});</script>
 <script type="text/javascript">window.Beacon('init', '1cadf874-8852-4f71-a5cb-be7f905b2383');window.Beacon('config', { display: { position: 'left' } });</script>
 <!-- Ezra AI agent (Freshdesk web chat). Sits bottom-right; the Help Scout Beacon is moved bottom-left so the two launchers don't overlap. -->
+<!-- The site uses a dark colour scheme; without this the Freshdesk iframe paints a white box behind its launcher. -->
+<style>#fd_widget{color-scheme:light !important;}</style>
 <script>function initFreshdesk() {
   window.fdWidget.init({
     token: "01M9HZQ5H297R5K6HMXWAHN1VJ",
