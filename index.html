@@ -459,13 +459,56 @@ window.closeLb=closeLb;
 <script type="text/javascript">window.Beacon('init', '1cadf874-8852-4f71-a5cb-be7f905b2383');window.Beacon('config', { display: { position: 'left' } });</script>
 <!-- Ezra AI agent (Freshdesk web chat). Sits bottom-right; the Help Scout Beacon is moved bottom-left so the two launchers don't overlap. -->
 <!-- The site uses a dark colour scheme; without this the Freshdesk iframe paints a white box behind its launcher. -->
-<style>#fd_widget{color-scheme:light !important;}</style>
-<script>function initFreshdesk() {
+<style>#fd_widget{color-scheme:light !important;}
+#ezra-resolved-note{position:fixed;right:24px;bottom:96px;z-index:2147483000;max-width:280px;padding:12px 14px;border-radius:12px;background:#101820;color:#fff;font:14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);border-left:4px solid #D6001C}
+#ezra-resolved-note button{all:unset;cursor:pointer;float:right;margin-left:8px;opacity:.7}</style>
+<script>
+var ezraBound = false;
+function initFreshdesk() {
   window.fdWidget.init({
     token: "01M9HZQ5H297R5K6HMXWAHN1VJ",
     host: "https://youmultiply.freshdesk.com",
     widgetId: "01M9HZQ8EFGSFXD56D1KHW739X"
   });
+  // Start a fresh chat only once the conversation has been resolved (by the team or by
+  // auto-resolve after inactivity). Refreshing mid-conversation keeps the chat as it is.
+  if (!ezraBound && window.fdWidget.on) {
+    ezraBound = true;
+    window.fdWidget.on("ticket:resolved", ezraConversationResolved);
+  }
+}
+
+function ezraConversationResolved() {
+  ezraShowResolvedNote();
+  // Reset once the visitor has closed the chat, so the closing message isn't pulled away mid-read.
+  if (window.fdWidget.isOpen && window.fdWidget.isOpen()) {
+    window.fdWidget.on("widget:closed", function once() {
+      if (window.fdWidget.off) window.fdWidget.off("widget:closed", once);
+      ezraResetChat();
+    });
+  } else {
+    ezraResetChat();
+  }
+}
+
+function ezraResetChat() {
+  if (ezraResetChat.busy) return;
+  ezraResetChat.busy = true;
+  try { window.fdWidget.destroy(); } catch (e) {}
+  // destroy() drops event listeners, so bind them again on the new instance.
+  ezraBound = false;
+  setTimeout(function () { ezraResetChat.busy = false; initFreshdesk(); }, 800);
+}
+
+function ezraShowResolvedNote() {
+  if (document.getElementById("ezra-resolved-note")) return;
+  var n = document.createElement("div");
+  n.id = "ezra-resolved-note";
+  n.setAttribute("role", "status");
+  n.innerHTML = '<button type="button" aria-label="Dismiss">&times;</button>This conversation has been closed. Open the chat any time to start a new one.';
+  n.querySelector("button").onclick = function () { n.remove(); };
+  document.body.appendChild(n);
+  setTimeout(function () { if (n.parentNode) n.remove(); }, 12000);
 }
 
 function initialize(i,t){var e;i.getElementById(t)?initFreshdesk():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://youmultiply.freshdesk.com/webchat/js/widget.js",e.onload=initFreshdesk,i.head.appendChild(e))}function initiateCall(){initialize(document,"Freshdesk-js-sdk")}window.addEventListener?window.addEventListener("load",initiateCall,!1):window.attachEvent("load",initiateCall,!1);
